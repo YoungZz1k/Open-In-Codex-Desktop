@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ IDEA local configuration
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Local signing and secrets
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+.env
+secrets.properties
