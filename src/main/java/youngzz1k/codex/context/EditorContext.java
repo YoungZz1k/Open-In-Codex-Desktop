@@ -34,8 +34,8 @@ final class EditorContext {
         Application application = ApplicationManager.getApplication();
 
         if (application.isDispatchThread()) {
-            // Do not enqueue work on EDT and synchronously wait for that same
-            // thread; status-bar callbacks can also arrive on EDT.
+            // 状态栏回调也可能在事件派发线程（EDT）上执行。此时直接读取上下文，
+            // 避免把任务提交到同一线程后同步等待，造成死锁。
             return ReadAction.compute(() -> captureOnEdt(project));
         }
 
@@ -61,39 +61,6 @@ final class EditorContext {
             }
             throw new IllegalStateException("Could not collect editor context", cause);
         }
-    }
-
-    static ActiveFile captureActiveFileForAction(Project project) {
-        Application application = ApplicationManager.getApplication();
-        if (application.isDispatchThread()) {
-            return ReadAction.compute(() -> activeFileOnEdt(project));
-        }
-        CompletableFuture<ActiveFile> result = new CompletableFuture<>();
-        application.invokeLater(
-            () -> {
-                try {
-                    result.complete(ReadAction.compute(() -> activeFileOnEdt(project)));
-                } catch (Throwable error) {
-                    result.completeExceptionally(error);
-                }
-            },
-            ModalityState.any()
-        );
-        try {
-            return result.get(5, TimeUnit.SECONDS);
-        } catch (Exception error) {
-            throw new IllegalStateException("Could not collect the active file", error);
-        }
-    }
-
-    private static ActiveFile activeFileOnEdt(Project project) {
-        FileEditorManager editorManager = FileEditorManager.getInstance(project);
-        Editor editor = editorManager.getSelectedTextEditor();
-        if (editor == null) {
-            return null;
-        }
-        VirtualFile file = FileDocumentManager.getInstance().getFile(editor.getDocument());
-        return file == null ? null : activeFile(project, editor, file);
     }
 
     private static Snapshot captureOnEdt(Project project) {

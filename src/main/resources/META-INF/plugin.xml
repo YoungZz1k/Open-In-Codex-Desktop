@@ -2,38 +2,19 @@
     <id>youngzz1k.codex.idea.context</id>
     <name>Open In Codex Desktop</name>
     <vendor>YoungZz1k</vendor>
-    <version>0.5.4</version>
+    <version>0.6.1</version>
     <category>AI</category>
     <idea-version since-build="253"/>
 
     <description><![CDATA[
-    <p><b>Open In Codex Desktop</b> brings the active JetBrains editor context to
-    Codex Desktop and provides a shortcut for opening a projectless Codex
-    session with the current file path and line range.</p>
-
-    <p><b>Features</b></p>
-    <ul>
-      <li>Provides the active file, current selection, and open editor tabs to
-      Codex Desktop through its local IDE-context IPC channel.</li>
-      <li>Adds the <code>Open File In Codex</code> action to the editor context
-      menu and Keymap.</li>
-      <li>Default shortcut: <code>Option+Shift+P</code> on macOS and
-      <code>Alt+Shift+P</code> on Windows/Linux.</li>
-      <li>Opens a projectless Codex session using <code>codex://new</code>,
-      without passing a project path or requiring macOS Accessibility
-      permission.</li>
-    </ul>
-
-    <p><b>Requirements and limitations</b></p>
-    <ul>
-      <li>Requires Codex Desktop and JetBrains IDE 2025.3 or newer.</li>
-      <li>Projectless session opening currently targets macOS; the IDE context
-      provider works on supported Unix systems.</li>
-      <li>The file path is inserted as a prompt and is not a native file-card
-      attachment.</li>
-      <li>The plugin does not launch Codex CLI, create IDE projects, or modify
-      source files.</li>
-    </ul>
+    <p>Open the current local source file at the primary caret line in the active
+    Codex Desktop conversation. Use Option+Shift+P on macOS or Alt+Shift+P on
+    Windows, or choose Open File in Codex Sidebar from the editor menu.</p>
+    <p>Requires a local Codex workspace, default file search and go-to-line
+    shortcuts, and macOS Accessibility permission or Windows UI Automation.
+    Uses the saved file on disk. No message is sent.</p>
+    <p>The existing Unix IDE context provider also answers local context requests
+    for the active file, selection and open tabs.</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -46,9 +27,10 @@
     <actions>
         <action id="youngzz1k.codex.context.CopyCodexReferenceAction"
                 class="youngzz1k.codex.context.CopyCodexReferenceAction"
-                text="Send File Reference to Codex"
-                description="Open a projectless Codex session with the active file path and line range">
+                text="Open File in Codex Sidebar"
+                description="Open the current file at the caret line in the active Codex conversation">
             <keyboard-shortcut keymap="$default" first-keystroke="shift alt P"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="shift alt P"/>
             <add-to-group group-id="EditorPopupMenu" anchor="last"/>
         </action>
     </actions>

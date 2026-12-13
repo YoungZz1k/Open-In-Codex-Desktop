@@ -2,36 +2,23 @@
 
 [English](README.md) | 简体中文
 
-一个 IntelliJ / JetBrains IDEA 插件。它通过 Codex 本机的 IDE-context IPC，
-把当前编辑器文件、选区和已打开标签提供给 **Codex Desktop**；同时提供一个
-可配置快捷键，用于通过 `codex://new` 打开一个不带项目的 Codex 会话，
-并把当前文件路径和行范围作为提示预填。
+在 IDEA 编辑器按一次快捷键，切换到 Codex 桌面端当前会话，在文件侧栏打开本地源码并定位到主光标所在行。选中多行时仍取主光标实际所在行。跳转不会新建会话、发送消息、改写剪贴板或保存源文件。
 
-## 功能
+| 系统 | IDEA 快捷键 | Codex 默认文件搜索 / 转到行 |
+| --- | --- | --- |
+| macOS | Option + Shift + P | ⌘P / ⌘L |
+| Windows | Alt + Shift + P | Ctrl+P / Ctrl+L |
 
-- 响应 Codex 的 `ide-context` 请求，提供：
-  - 当前文件路径及绝对 `fsPath`；
-  - 主选区和多光标选区；
-  - 选中文本，最大 40,000 字符；
-  - IDEA 当前打开文件的路径。
-- Codex 重启后自动重连。
-- 提供 `Open File In Codex` 动作：编辑器右键菜单可见，也可在
-  Keymap 中重新绑定。
+## 安装与使用
 
-## 快捷键
+1. 使用 IntelliJ IDEA 2025.3 或更新版本。在 Settings → Plugins → ⚙ → Install Plugin from Disk 中选择 `build/distributions/Open-In-Codex-Desktop-0.6.1.zip`，按提示重启。
+2. 在 Codex 桌面端打开本地项目会话，确认文件搜索能访问目标路径。多窗口时先激活要接收文件的窗口。
+3. macOS 需要在「系统设置 → 隐私与安全性 → 辅助功能」中允许 IntelliJ IDEA。Windows 需要 Windows PowerShell 5.1 和 UI Automation，IDEA 与 Codex 请使用相同权限级别。
+4. 在 IDEA 中保存当前本地文件，将光标放到目标行，按快捷键，等待跳转完成。也可从编辑器右键菜单选择 **Open File in Codex Sidebar**。若快捷键被占用，在 Settings → Keymap 中搜索该动作。
 
-动作位置：
+## 边界与排查
 
-```text
-Settings | Keymap | Plugins | Open In Codex Desktop | Open File In Codex
-```
-
-默认快捷键：
-
-```text
-macOS：Option + Shift + P
-Windows / Linux：Alt + Shift + P
-```
-
-如果该组合键已被其他 action 占用，IDEA 会在 Keymap 中提示冲突；直接改成
-自己的组合键即可。打开项目后，右键菜单动作始终可用。
+- 插件通过系统辅助功能操作 Codex 的文件搜索和转到行控件，依赖默认按键及中英文界面。应用升级可能改变控件。Windows 代码只做了静态语法检查，尚未在 Windows 桌面实测。
+- 跳转期间切换窗口、远程工作区、未保存的文件、搜索范围受限等情况会使跳转失败。插件会在 IDEA 中提示原因。
+- 变更审阅、只读或渲染预览可能没有可定位的编辑器。请切换到源码编辑视图后重试，或在文件中手动转到目标行。
+- 已有的 Unix 本地 IDE 上下文服务独立运行，可响应本机 Codex 的 `ide-context` 请求，返回当前文件、选区、单选区文本（最多 40,000 字符）和已打开文件路径。快捷键不依赖该服务。

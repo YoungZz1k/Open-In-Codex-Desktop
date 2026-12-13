@@ -14,7 +14,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-/** Project-scoped Codex IDE context provider. */
+/** 为 Codex 提供 IDE 上下文，每个项目使用独立的服务实例。 */
 @Service(Service.Level.PROJECT)
 public final class CodexContextService implements Disposable {
     private static final Logger LOG = Logger.getInstance(CodexContextService.class);

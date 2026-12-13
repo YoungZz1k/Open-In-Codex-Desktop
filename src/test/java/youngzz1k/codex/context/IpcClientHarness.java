@@ -37,7 +37,7 @@ public final class IpcClientHarness {
                                 connection.writeFrame(response.toString());
                                 initialized.complete(null);
                             } catch (Exception probeClosed) {
-                                // A readiness probe may connect and close without a frame.
+                                // 就绪探测可能在连接建立后直接断开，不发送数据帧。
                             }
                         }
                     }

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 
 import java.io.IOException;
 
-/** Pure protocol logic, deliberately independent of IntelliJ's Project object. */
+/** 只处理协议逻辑，不依赖 IntelliJ 的 Project 对象。 */
 final class ContextHandler {
     interface WorkspaceMatcher {
         boolean matches(String workspaceRoot);
